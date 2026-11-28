@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -90,7 +90,7 @@
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+<body class="bg-[var(--background,#F6F3FA)] text-[var(--foreground,#1F1B24)] antialiased min-h-screen m-0 p-0">
   <!-- Shared SVG Gradients -->
   <svg width="0" height="0" class="absolute overflow-hidden" aria-hidden="true">
     <defs>
@@ -102,8 +102,8 @@
     </defs>
   </svg>
 
-  <!-- Top Workspace Control Bar -->
-  <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-4 py-3">
+  <!-- Top Workspace Control Bar (unfrozen / scrolls with page) -->
+  <header class="bg-[var(--card,#FFFFFF)] border-b border-[var(--border,#E5DFEE)] px-4 py-3">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="h-10 w-20 rounded-xl bg-white border border-[#D9CEE8] shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
@@ -111,26 +111,26 @@
         </div>
         <div>
           <h1 class="text-sm font-semibold leading-tight">Tata Neu — Student Mode Mid-Fi Wireframe</h1>
-          <p class="text-xs text-[var(--muted-foreground)]">Mobile orientation · Same Tata Neu palette · Horizontal Student Mode slot above Rewards</p>
+          <p class="text-xs text-[var(--muted-foreground,#5F586B)]">Mobile orientation · Same Tata Neu palette · Horizontal Student Mode slot above Rewards</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <!-- View Mode Switcher -->
-        <div class="inline-flex rounded-lg p-1 bg-[var(--background)] border border-[var(--border)]" role="tablist" aria-label="Wireframe view mode">
+        <div class="inline-flex rounded-lg p-1 bg-[var(--background,#F6F3FA)] border border-[var(--border,#E5DFEE)]" role="tablist" aria-label="Wireframe view mode">
           <button id="btn-mode-interactive" onclick="setViewMode('interactive')" role="tab" aria-selected="true"
             class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors bg-[#641E9B] text-white">
             Interactive Prototype
           </button>
           <button id="btn-mode-overview" onclick="setViewMode('overview')" role="tab" aria-selected="false"
-            class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors text-[var(--muted-foreground,#5F586B)] hover:text-[var(--foreground,#1F1B24)]">
             All Screens Overview (6)
           </button>
         </div>
 
         <!-- Student Auth Quick Toggle -->
         <button id="btn-toggle-auth" onclick="toggleDemoAuth()"
-          class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card)] transition-colors">
+          class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border,#E5DFEE)] bg-[var(--background,#F6F3FA)] hover:bg-[var(--card,#FFFFFF)] transition-colors">
           College ID: <span id="top-auth-label" class="font-semibold text-amber-600">Unverified</span>
         </button>
       </div>
@@ -143,11 +143,11 @@
     <!-- INTERACTIVE PROTOTYPE VIEW -->
     <section id="view-interactive" class="flex flex-col lg:flex-row items-start justify-center gap-8">
 
-      <!-- Left: Quick Navigation & Flow Guide -->
-      <aside class="w-full lg:w-72 shrink-0 space-y-4">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <!-- Left: Quick Navigation & Flow Guide (appears below phone on mobile) -->
+      <aside class="w-full lg:w-72 shrink-0 space-y-4 order-2 lg:order-1">
+        <div class="bg-[var(--card,#FFFFFF)] border border-[var(--border,#E5DFEE)] rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Quick Jump Screens</h2>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground,#5F586B)]">Quick Jump Screens</h2>
             <button onclick="resetDemo()" class="text-xs text-[#9B2696] hover:underline font-medium">Reset Demo</button>
           </div>
           <div class="grid grid-cols-1 gap-1.5" id="screen-nav-list">
@@ -170,9 +170,9 @@
         </div>
 
         <!-- Flow Architecture Summary -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
-          <h3 class="font-semibold text-[var(--foreground)]">Wireframe Flow Rules</h3>
-          <ul class="space-y-2 text-[var(--muted-foreground)] leading-relaxed">
+        <div class="bg-[var(--card,#FFFFFF)] border border-[var(--border,#E5DFEE)] rounded-xl p-4 space-y-2.5 text-xs">
+          <h3 class="font-semibold text-[var(--foreground,#1F1B24)]">Wireframe Flow Rules</h3>
+          <ul class="space-y-2 text-[var(--muted-foreground,#5F586B)] leading-relaxed">
             <li class="flex gap-2">
               <span class="font-bold text-[#641E9B]">1.</span>
               <span><strong>Home Entry:</strong> Horizontal Student Mode banner sits directly above <em>Rewards &amp; Neucard</em> and opens the 3-block Student Mode hub.</span>
@@ -189,29 +189,29 @@
         </div>
 
         <!-- Live Demo State Card -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+        <div class="bg-[var(--card,#FFFFFF)] border border-[var(--border,#E5DFEE)] rounded-xl p-4 space-y-2 text-xs">
           <div class="font-semibold">Live Prototype State</div>
-          <div class="flex justify-between text-[var(--muted-foreground)]">
+          <div class="flex justify-between text-[var(--muted-foreground,#5F586B)]">
             <span>Student NeuCoins</span>
             <span id="state-coins" class="font-mono font-semibold text-[#641E9B]">50</span>
           </div>
-          <div class="flex justify-between text-[var(--muted-foreground)]">
+          <div class="flex justify-between text-[var(--muted-foreground,#5F586B)]">
             <span>Daily Login Streak</span>
             <span id="state-streak" class="font-mono font-semibold">Day 3 / 7</span>
           </div>
-          <div class="flex justify-between text-[var(--muted-foreground)]">
+          <div class="flex justify-between text-[var(--muted-foreground,#5F586B)]">
             <span>College ID Auth</span>
             <span id="state-auth" class="font-semibold text-amber-600">Not Verified</span>
           </div>
-          <div class="flex justify-between text-[var(--muted-foreground)]">
+          <div class="flex justify-between text-[var(--muted-foreground,#5F586B)]">
             <span>Careers Applied</span>
             <span id="state-applied" class="font-mono font-semibold">0</span>
           </div>
         </div>
       </aside>
 
-      <!-- Center: Interactive Mobile Frame -->
-      <div class="flex flex-col items-center">
+      <!-- Center: Interactive Mobile Frame (appears first on mobile) -->
+      <div class="w-full lg:w-auto flex flex-col items-center order-1 lg:order-2">
         <div class="phone-shell neu-theme flex flex-col">
 
           <!-- Mobile Status Bar (matches reference 13:19 bar) -->
@@ -265,12 +265,12 @@
 
     <!-- ALL SCREENS OVERVIEW (6-Screen Static Wireframe Sheet) -->
     <section id="view-overview" class="hidden space-y-6">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-[var(--card,#FFFFFF)] border border-[var(--border,#E5DFEE)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-sm font-semibold">Complete Wireframe Flow Sheet (6 Screens)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Side-by-side overview showing the Home integration above Rewards and all Student Mode user journeys.</p>
+          <p class="text-xs text-[var(--muted-foreground,#5F586B)]">Side-by-side overview showing the Home integration above Rewards and all Student Mode user journeys.</p>
         </div>
-        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground,#5F586B)]">
           <span class="px-2 py-1 rounded bg-[#EDE7F6] text-[#641E9B] font-medium">Palette: Tata Neu Purple / Lavender / White</span>
           <span class="px-2 py-1 rounded border border-dashed border-[#9E86C0]">Mid-Fi Wireframe Blocks</span>
         </div>
@@ -467,14 +467,14 @@
         overviewEl.classList.add('hidden');
         btnInt.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors bg-[#641E9B] text-white';
         btnInt.setAttribute('aria-selected', 'true');
-        btnOvw.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        btnOvw.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors text-[var(--muted-foreground,#5F586B)] hover:text-[var(--foreground,#1F1B24)]';
         btnOvw.setAttribute('aria-selected', 'false');
       } else {
         interactiveEl.classList.add('hidden');
         overviewEl.classList.remove('hidden');
         btnOvw.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors bg-[#641E9B] text-white';
         btnOvw.setAttribute('aria-selected', 'true');
-        btnInt.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        btnInt.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors text-[var(--muted-foreground,#5F586B)] hover:text-[var(--foreground,#1F1B24)]';
         btnInt.setAttribute('aria-selected', 'false');
         renderOverview();
       }
@@ -829,7 +829,7 @@
           </div>
 
           <!-- Block 1: Brand Discounts -->
-          <button onclick="navigate('student', 'brands')" class="w-full text-left rounded-2xl p-4 border border-[#D9CEE8] bg-white hover:border-[#641E9B] shadow-sm transition-all space-y-2.5">
+          <button onclick="navigate('student', 'brands')" class="w-full text-left rounded-2xl p-4 border border-[#D9CEE8] bg-white hover:border-[#641E9B] shadow-sm transition-all space-y-2">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-[#EDE7F6] text-[#641E9B] flex items-center justify-center font-extrabold text-base shrink-0">%</div>
@@ -840,13 +840,9 @@
               </div>
               <span class="text-sm font-bold text-[#641E9B]">→</span>
             </div>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              ${BRANDS.map(b => `
-                <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#F5F2F8] border border-[#E5DFEE] text-[10px] font-semibold text-[#3B0D70]">
-                  <span class="w-9 h-6 rounded ${brandBoxBg(b.id)} border border-[#E5DFEE] inline-flex items-center justify-center overflow-hidden shrink-0">${brandLogo(b.id, 'w-full h-full')}</span>
-                  <span>${b.name}</span>
-                </span>
-              `).join('')}
+            <div class="flex items-center justify-between pt-2 border-t border-[#F0EAF7] text-[11px]">
+              <span class="font-semibold text-[#5F586B]">6 Partner Brands</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#EDE7F6] text-[#641E9B] font-bold">Explore Deals</span>
             </div>
           </button>
 
@@ -1205,7 +1201,7 @@
         btn.className = `nav-pill text-left px-3 py-2 rounded-lg text-xs font-medium border transition-all ${
           active
             ? 'bg-[#641E9B] text-white border-[#641E9B]'
-            : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[#641E9B]'
+            : 'bg-[var(--background,#F6F3FA)] text-[var(--foreground,#1F1B24)] border-[var(--border,#E5DFEE)] hover:border-[#641E9B]'
         }`;
       });
 
@@ -1274,7 +1270,7 @@
         <div class="flex flex-col items-center gap-2.5">
           <div class="text-center">
             <div class="text-xs font-bold">${s.title}</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] max-w-[290px]">${s.subtitle}</div>
+            <div class="text-[11px] text-[var(--muted-foreground,#5F586B)] max-w-[290px]">${s.subtitle}</div>
           </div>
           <div class="mini-phone neu-theme flex flex-col">
             <div class="px-3 py-1.5 flex items-center justify-between text-[10px] font-semibold text-white" style="background:#3B0D70;">
@@ -1285,7 +1281,7 @@
               ${s.html}
             </div>
           </div>
-          <button data-overview-idx="${idx}" class="overview-open-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[#641E9B]">
+          <button data-overview-idx="${idx}" class="overview-open-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#E5DFEE)] bg-[var(--card,#FFFFFF)] hover:border-[#641E9B]">
             Open in Interactive Phone →
           </button>
         </div>
