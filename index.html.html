@@ -1,0 +1,1308 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tata Neu — Student Mode Wireframe</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Tata Neu brand tokens for the mobile wireframe viewport */
+    .neu-theme {
+      --neu-purple-deep: #3B0D70;
+      --neu-purple: #641E9B;
+      --neu-magenta: #9B2696;
+      --neu-pink-accent: #C7389A;
+      --neu-lavender-bg: #F5F2F8;
+      --neu-lavender-soft: #EDE7F6;
+      --neu-lavender-border: #D9CEE8;
+      --neu-ink: #1F1B24;
+      --neu-muted: #5F586B;
+      --neu-dark-circle: #343338;
+      --neu-card-rewards: linear-gradient(145deg, #F6E2F5 0%, #FDF8FD 65%, #F2DAF0 100%);
+      --neu-card-neucard: linear-gradient(145deg, #ECECF5 0%, #F7F7FB 65%, #DFDCEB 100%);
+      --neu-hero-grad: linear-gradient(135deg, #3B0D70 0%, #641E9B 55%, #9B2696 100%);
+    }
+
+    /* Mid-fidelity wireframe patterns */
+    .wf-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(100, 30, 155, 0.045),
+        rgba(100, 30, 155, 0.045) 4px,
+        transparent 4px,
+        transparent 10px
+      );
+    }
+
+    .wf-dashed {
+      border: 1.5px dashed #9E86C0;
+    }
+
+    .phone-shell {
+      width: 380px;
+      max-width: 100%;
+      border-radius: 36px;
+      box-shadow: 0 20px 50px -12px rgba(45, 12, 82, 0.35), 0 0 0 8px #1E1B24;
+      overflow: hidden;
+      background: #FFFFFF;
+      color: #1F1B24;
+    }
+
+    .phone-scroll {
+      height: 700px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #C7B7DF transparent;
+    }
+
+    .phone-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: #C7B7DF;
+      border-radius: 999px;
+    }
+
+    .h-scroll-strip {
+      scrollbar-width: none;
+    }
+    .h-scroll-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mini-phone {
+      width: 310px;
+      border-radius: 26px;
+      box-shadow: 0 12px 28px -8px rgba(45, 12, 82, 0.22), 0 0 0 5px #26222E;
+      overflow: hidden;
+      background: #FFFFFF;
+      color: #1F1B24;
+      flex-shrink: 0;
+    }
+
+    .pulse-ring {
+      box-shadow: 0 0 0 2px rgba(100, 30, 155, 0.28);
+    }
+
+    dialog::backdrop {
+      background: rgba(24, 14, 38, 0.55);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+  <!-- Shared SVG Gradients -->
+  <svg width="0" height="0" class="absolute overflow-hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="neu-brand-grad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#3B0D70"/>
+        <stop offset="52%" stop-color="#C7389A"/>
+        <stop offset="100%" stop-color="#FF6B35"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Top Workspace Control Bar -->
+  <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-20 rounded-xl bg-white border border-[#D9CEE8] shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+          <img id="top-tataneu-logo" alt="Tata Neu logo" class="w-full h-full object-contain scale-[1.45]" />
+        </div>
+        <div>
+          <h1 class="text-sm font-semibold leading-tight">Tata Neu — Student Mode Mid-Fi Wireframe</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Mobile orientation · Same Tata Neu palette · Horizontal Student Mode slot above Rewards</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- View Mode Switcher -->
+        <div class="inline-flex rounded-lg p-1 bg-[var(--background)] border border-[var(--border)]" role="tablist" aria-label="Wireframe view mode">
+          <button id="btn-mode-interactive" onclick="setViewMode('interactive')" role="tab" aria-selected="true"
+            class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors bg-[#641E9B] text-white">
+            Interactive Prototype
+          </button>
+          <button id="btn-mode-overview" onclick="setViewMode('overview')" role="tab" aria-selected="false"
+            class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            All Screens Overview (6)
+          </button>
+        </div>
+
+        <!-- Student Auth Quick Toggle -->
+        <button id="btn-toggle-auth" onclick="toggleDemoAuth()"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card)] transition-colors">
+          College ID: <span id="top-auth-label" class="font-semibold text-amber-600">Unverified</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+
+    <!-- INTERACTIVE PROTOTYPE VIEW -->
+    <section id="view-interactive" class="flex flex-col lg:flex-row items-start justify-center gap-8">
+
+      <!-- Left: Quick Navigation & Flow Guide -->
+      <aside class="w-full lg:w-72 shrink-0 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Quick Jump Screens</h2>
+            <button onclick="resetDemo()" class="text-xs text-[#9B2696] hover:underline font-medium">Reset Demo</button>
+          </div>
+          <div class="grid grid-cols-1 gap-1.5" id="screen-nav-list">
+            <button onclick="navigate('home')" data-nav="home" class="nav-pill text-left px-3 py-2 rounded-lg text-xs font-medium border transition-all">
+              1. Tata Neu Home <span class="opacity-70">(Student Slot)</span>
+            </button>
+            <button onclick="navigate('student', 'hub')" data-nav="hub" class="nav-pill text-left px-3 py-2 rounded-lg text-xs font-medium border transition-all">
+              2. Student Mode Hub <span class="opacity-70">(3 Blocks)</span>
+            </button>
+            <button onclick="navigate('student', 'brands')" data-nav="brands" class="nav-pill text-left px-3 py-2 rounded-lg text-xs font-medium border transition-all">
+              3. Brand Discounts (6)
+            </button>
+            <button onclick="navigate('student', 'daily')" data-nav="daily" class="nav-pill text-left px-3 py-2 rounded-lg text-xs font-medium border transition-all">
+              4. Daily Login Rewards
+            </button>
+            <button onclick="navigate('student', 'careers')" data-nav="careers" class="nav-pill text-left px-3 py-2 rounded-lg text-xs font-medium border transition-all">
+              5. Tata Careers &amp; College ID
+            </button>
+          </div>
+        </div>
+
+        <!-- Flow Architecture Summary -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
+          <h3 class="font-semibold text-[var(--foreground)]">Wireframe Flow Rules</h3>
+          <ul class="space-y-2 text-[var(--muted-foreground)] leading-relaxed">
+            <li class="flex gap-2">
+              <span class="font-bold text-[#641E9B]">1.</span>
+              <span><strong>Home Entry:</strong> Horizontal Student Mode banner sits directly above <em>Rewards &amp; Neucard</em> and opens the 3-block Student Mode hub.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="font-bold text-[#641E9B]">2.</span>
+              <span><strong>Open Access:</strong> Brand Discounts (Air India, Croma, BigBasket, Starbucks, Titan, Mia) and Daily Login Streak are immediately explorable.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="font-bold text-[#641E9B]">3.</span>
+              <span><strong>Gated Careers:</strong> Tata Internships, Openings, Live Projects &amp; Case Competitions require separate <strong>College ID Registration / Login</strong>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Live Demo State Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+          <div class="font-semibold">Live Prototype State</div>
+          <div class="flex justify-between text-[var(--muted-foreground)]">
+            <span>Student NeuCoins</span>
+            <span id="state-coins" class="font-mono font-semibold text-[#641E9B]">50</span>
+          </div>
+          <div class="flex justify-between text-[var(--muted-foreground)]">
+            <span>Daily Login Streak</span>
+            <span id="state-streak" class="font-mono font-semibold">Day 3 / 7</span>
+          </div>
+          <div class="flex justify-between text-[var(--muted-foreground)]">
+            <span>College ID Auth</span>
+            <span id="state-auth" class="font-semibold text-amber-600">Not Verified</span>
+          </div>
+          <div class="flex justify-between text-[var(--muted-foreground)]">
+            <span>Careers Applied</span>
+            <span id="state-applied" class="font-mono font-semibold">0</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Interactive Mobile Frame -->
+      <div class="flex flex-col items-center">
+        <div class="phone-shell neu-theme flex flex-col">
+
+          <!-- Mobile Status Bar (matches reference 13:19 bar) -->
+          <div id="mobile-statusbar" class="px-5 pt-2.5 pb-1.5 flex items-center justify-between text-xs font-semibold text-white" style="background: #3B0D70;">
+            <div class="flex items-center gap-1.5">
+              <span>13:19</span>
+              <span class="opacity-80">M</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="3" height="6" rx="1"/><rect x="8" y="10" width="3" height="10" rx="1"/><rect x="13" y="6" width="3" height="14" rx="1"/><rect x="18" y="3" width="3" height="17" rx="1"/></svg>
+              <span class="px-1 py-0.5 rounded bg-white/20 text-[10px] leading-none font-bold">75</span>
+            </div>
+          </div>
+
+          <!-- Scrollable Screen Content -->
+          <div id="phone-viewport" class="phone-scroll bg-white relative">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <!-- Sticky Bottom Navigation (Matches Tata Neu Reference) -->
+          <nav id="mobile-bottom-nav" class="bg-white border-t border-[#EAE4F2] px-2 pt-1.5 pb-2.5 flex items-end justify-around relative shrink-0" aria-label="App bottom navigation">
+            <button onclick="navigate('home')" class="flex flex-col items-center gap-0.5 w-14 text-[11px] font-semibold" id="tab-home">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+              <span>Home</span>
+            </button>
+            <button onclick="navigate('student', 'hub')" class="flex flex-col items-center gap-0.5 w-14 text-[11px] text-[#5F586B]" id="tab-explore">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span>Student</span>
+            </button>
+            <button onclick="showToast('Wireframe: Scan & Pay UPI Scanner')" class="flex flex-col items-center -mt-6 w-16 text-[11px] text-[#5F586B]">
+              <div class="w-14 h-14 rounded-full bg-[#343338] text-white flex items-center justify-center shadow-lg border-4 border-white font-bold italic text-xs tracking-tight">
+                UPI▸
+              </div>
+              <span class="mt-0.5 text-[10px] font-medium">Scan &amp; Pay</span>
+            </button>
+            <button onclick="navigate('student', 'daily')" class="flex flex-col items-center gap-0.5 w-14 text-[11px] text-[#5F586B]" id="tab-offers">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></svg>
+              <span>Offers</span>
+            </button>
+            <button onclick="navigate('student', 'careers')" class="flex flex-col items-center gap-0.5 w-14 text-[11px] text-[#5F586B]" id="tab-careers">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span>Careers</span>
+            </button>
+          </nav>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ALL SCREENS OVERVIEW (6-Screen Static Wireframe Sheet) -->
+    <section id="view-overview" class="hidden space-y-6">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold">Complete Wireframe Flow Sheet (6 Screens)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Side-by-side overview showing the Home integration above Rewards and all Student Mode user journeys.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span class="px-2 py-1 rounded bg-[#EDE7F6] text-[#641E9B] font-medium">Palette: Tata Neu Purple / Lavender / White</span>
+          <span class="px-2 py-1 rounded border border-dashed border-[#9E86C0]">Mid-Fi Wireframe Blocks</span>
+        </div>
+      </div>
+
+      <div id="overview-grid" class="flex flex-wrap justify-center gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Wireframe Bottom-Sheet / Modal Dialog -->
+  <dialog id="wf-dialog" class="rounded-2xl p-0 max-w-sm w-[92vw] border border-[#D9CEE8] shadow-2xl bg-white text-[#1F1B24] m-auto">
+    <div id="wf-dialog-body" class="p-5"></div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="wf-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#1F1B24] text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    // --- Wireframe Application State ---
+    const state = {
+      viewMode: 'interactive', // 'interactive' | 'overview'
+      screen: 'home',          // 'home' | 'student'
+      studentTab: 'hub',       // 'hub' | 'brands' | 'daily' | 'careers'
+      careerCategory: 'All',   // 'All' | 'Internship' | 'Opening' | 'Live Project' | 'Case Competition'
+      coins: 50,
+      streakDay: 3,
+      todayClaimed: false,
+      collegeVerified: false,
+      collegeUser: null,       // { name, college, email, studentId }
+      authMode: 'register',    // 'register' | 'login'
+      selectedBrandFilter: 'All',
+      appliedIds: [],
+      claimedCoupons: [
+        { brandId: 'bigbasket', title: '₹50 Off BigBasket Basket', source: 'Day 2 Streak', code: 'NEUSTU50' }
+      ],
+      attachedFileName: ''
+    };
+
+    // Embedded user-provided brand logos (base64 WebP for offline/CSP compatibility)
+    const LOGO_URIS = {
+      tataneu: "data:image/webp;base64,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",
+      airindia: "data:image/webp;base64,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",
+      croma: "data:image/webp;base64,UklGRmwFAABXRUJQVlA4WAoAAAAgAAAAkwAAkwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggfgMAAHAUAJ0BKpQAlAA+bTaZSKQjIqEkmShIgA2JZ27hdVEGuTQSQ0eWj0K9yHvO7YqskvMTvblt/YPMDSds4CKid8RITpSE0neQ6YI8iQmk6eCuD4Dj4mzF4+aruXNWNEdFoNeWuPtiz2KNPX7YCTnyIrD/rJwt/xIULQLkcgmjr6nkv4RWmcuyjkuKesWcQxkVlPasPq54lRymeIHqz8neQ6YI8iQmk7yHTBHkOQAA/vxpP+BJWrAn//5Sv/jd/uyyjSvL7suD1bAADJyD/c8yVHN8kXI3iubUWBqKIUchP/6jXomNWsophFp9Jw9/RFchv26rVDNA+eQtqzcnKGAr5hAPthhYQ0PxUi2UAbmjkXPsKoW/lwwprqbIDb7w09sHG3wLuz45viNVb8l+ZKojJcY3guptzih3dkzeKOWyTf/4bWsW8uq47JhuA5Vd/JWrm//ihGLiODNXUWzpoLtPzsf1auRkKC8oiEnJrdbpMinfLY5o5BRoZul3hDPzpiFFs6V1OmgfI1Y90nmAsmag/xV0YJLbdKeW0cP0cCdxv8xYJtjLAixPs/GYSgOIerpDSvN3RkRzu2t69GpNneN1X1ourCz9IuvVR7t0NL/sNXJDEhc+Cv5apF0VKl8FERn6U5eitf0OoTmtWJ2drat5rk+uLDUCt7tqZNj1sTEN1vL9hVH8tTYwRrxjedbJHjHQIHqjNMXeyJaIwcNyFkUjY+NemwZjPel8EGj0RoW4FPiQs+AvnNEdoUfD53SmPrUrQzejpab7483L1FVNUMAT/NG66j7bQVM9t8LCx9nTDWc9NpsByLU+5MypCoiy1Ml3N91BSyp/2xhjYmQJD7Wq6LbVym4Ij/RKrJqN4uBW8Baedh7qPzpNywQDB+K8/jY9moKi/vRVQ6ZMGe/IfdmsZ3P2psiIF4MzUQEjweRM7LrRwKBvSVEvBMIg5FAPNAa7v89KvawY+XdZOli7LhVqY+6tkdR/mBkj9oCbyow73f+uAbCDDWkrTLJQ9/9VoGOBVKR1AYKO8qkUT/iSUqZEiNtiTNbFzau+5macJwsqryka/7f8E3qwkCuu3PiZy0IIG3b3LmNIO3bau3FIyu0G1EVeiPpdXjpVvjT8lFgYFyACNY2oeI4kg8pynNJIFTKTy7AOsqwyIYxq1PLCM/ztJ6C5ww5ahou87AAAAAAAAA==",
+      bigbasket: "data:image/webp;base64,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",
+      starbucks: "data:image/webp;base64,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",
+      titan: "data:image/webp;base64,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",
+      mia: "data:image/webp;base64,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",
+      tata: "data:image/webp;base64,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"
+    };
+
+    const BRAND_ALT = {
+      tataneu: 'Tata Neu',
+      airindia: 'Air India',
+      croma: 'Croma',
+      bigbasket: 'BigBasket',
+      starbucks: 'Starbucks',
+      titan: 'Titan',
+      mia: 'Mia by Tanishq',
+      tata: 'Tata Group'
+    };
+
+    const LOGO_STYLE = {
+      tataneu:   'object-contain bg-white scale-[1.45]',
+      airindia:  'object-contain bg-white scale-[1.22]',
+      croma:     'object-contain bg-[#369C98] scale-[1.12]',
+      bigbasket: 'object-contain bg-white scale-[1.08]',
+      starbucks: 'object-contain bg-white scale-[1.16]',
+      titan:     'object-contain bg-white scale-[1.06]',
+      mia:       'object-contain bg-white scale-[1.04]',
+      tata:      'object-contain bg-white scale-[1.20]'
+    };
+
+    function brandLogo(id, sizeClass = 'w-full h-full') {
+      if (LOGO_URIS[id]) {
+        const style = LOGO_STYLE[id] || 'object-contain bg-white';
+        return `<img src="${LOGO_URIS[id]}" alt="${BRAND_ALT[id] || id}" class="${sizeClass} ${style}" />`;
+      }
+      return '';
+    }
+
+    function brandBoxBg(id) {
+      return id === 'croma' ? 'bg-[#369C98]' : 'bg-white';
+    }
+
+    const BRANDS = [
+      {
+        id: 'airindia',
+        name: 'Air India',
+        category: 'Travel',
+        tag: 'Up to 10% Off + 10kg Extra Bag',
+        code: 'NEUAIR10',
+        desc: 'Student fare discount on domestic & international flights booked via Tata Neu.',
+        mono: 'AI'
+      },
+      {
+        id: 'croma',
+        name: 'Croma',
+        category: 'Tech',
+        tag: 'Extra 8% Off Laptops & Audio',
+        code: 'CROMACAMPUS',
+        desc: 'Instant student discount on laptops, tablets, headphones & study accessories.',
+        mono: 'CR'
+      },
+      {
+        id: 'bigbasket',
+        name: 'BigBasket',
+        category: 'Grocery',
+        tag: 'Flat ₹150 Off Hostel Orders',
+        code: 'BBSTUDENT150',
+        desc: 'Valid on snacks, coffee, instant meals & daily essentials above ₹799.',
+        mono: 'BB'
+      },
+      {
+        id: 'starbucks',
+        name: 'Starbucks',
+        category: 'Food',
+        tag: '20% Off Tall Beverages',
+        code: 'SBXSTUDY20',
+        desc: 'Weekday campus perk on handcrafted beverages & study-hour combos.',
+        mono: 'SB'
+      },
+      {
+        id: 'titan',
+        name: 'Titan',
+        category: 'Lifestyle',
+        tag: 'Flat 15% Off Watches & Eye+',
+        code: 'TITANSTU15',
+        desc: 'Applicable on Titan, Fastrack watches & Titan Eye+ prescription frames.',
+        mono: 'TI'
+      },
+      {
+        id: 'mia',
+        name: 'Mia by Tanishq',
+        category: 'Lifestyle',
+        tag: 'Extra 10% Off Campus Collection',
+        code: 'MIA10CAMPUS',
+        desc: 'Student-exclusive savings on everyday 14kt jewellery & gifting.',
+        mono: 'MI'
+      }
+    ];
+
+    const OPPORTUNITIES = [
+      {
+        id: 'opp-1',
+        type: 'Internship',
+        brandIds: ['tata', 'tataneu'],
+        company: 'Tata Digital (Tata Neu)',
+        title: 'Product Management Intern',
+        meta: '8 Weeks · Hybrid (Mumbai) · ₹35k/mo',
+        deadline: 'Closes in 6 days'
+      },
+      {
+        id: 'opp-2',
+        type: 'Opening',
+        brandIds: ['tata'],
+        company: 'TCS / Tata Elxsi',
+        title: 'Graduate Campus Trainee — Tech & UX',
+        meta: 'Full-Time · Batch 2026/27 · Pan-India',
+        deadline: 'Rolling Campus Applications'
+      },
+      {
+        id: 'opp-3',
+        type: 'Live Project',
+        brandIds: ['croma', 'bigbasket'],
+        company: 'Croma × BigBasket',
+        title: 'Quick-Commerce Campus Funnel Study',
+        meta: '4 Weeks · Remote · Certificate + PPI',
+        deadline: 'Starts Next Monday'
+      },
+      {
+        id: 'opp-4',
+        type: 'Case Competition',
+        brandIds: ['tata'],
+        company: 'Tata Group',
+        title: 'Tata Imagination Challenge — Student Track',
+        meta: 'Team of 1–3 · ₹2L Prize + Tata PPI',
+        deadline: 'Round 1 Submission Open'
+      }
+    ];
+
+    // --- Navigation & State Actions ---
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const interactiveEl = document.getElementById('view-interactive');
+      const overviewEl = document.getElementById('view-overview');
+      const btnInt = document.getElementById('btn-mode-interactive');
+      const btnOvw = document.getElementById('btn-mode-overview');
+
+      if (mode === 'interactive') {
+        interactiveEl.classList.remove('hidden');
+        overviewEl.classList.add('hidden');
+        btnInt.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors bg-[#641E9B] text-white';
+        btnInt.setAttribute('aria-selected', 'true');
+        btnOvw.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        btnOvw.setAttribute('aria-selected', 'false');
+      } else {
+        interactiveEl.classList.add('hidden');
+        overviewEl.classList.remove('hidden');
+        btnOvw.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors bg-[#641E9B] text-white';
+        btnOvw.setAttribute('aria-selected', 'true');
+        btnInt.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        btnInt.setAttribute('aria-selected', 'false');
+        renderOverview();
+      }
+    }
+
+    function navigate(screen, tab) {
+      state.screen = screen;
+      if (tab) state.studentTab = tab;
+      if (state.viewMode !== 'interactive') setViewMode('interactive');
+      renderInteractive();
+      document.getElementById('phone-viewport').scrollTop = 0;
+    }
+
+    function toggleDemoAuth() {
+      state.collegeVerified = !state.collegeVerified;
+      if (state.collegeVerified && !state.collegeUser) {
+        state.collegeUser = {
+          name: 'Aarav Sharma',
+          college: 'IIT Bombay',
+          email: 'aarav.sharma@iitb.ac.in',
+          studentId: '23B0419'
+        };
+      }
+      renderInteractive();
+      if (state.viewMode === 'overview') renderOverview();
+      showToast(state.collegeVerified ? 'College ID Verified (Demo)' : 'College ID Signed Out');
+    }
+
+    function resetDemo() {
+      state.screen = 'home';
+      state.studentTab = 'hub';
+      state.careerCategory = 'All';
+      state.coins = 50;
+      state.streakDay = 3;
+      state.todayClaimed = false;
+      state.collegeVerified = false;
+      state.collegeUser = null;
+      state.authMode = 'register';
+      state.selectedBrandFilter = 'All';
+      state.appliedIds = [];
+      state.claimedCoupons = [{ brandId: 'bigbasket', title: '₹50 Off BigBasket Basket', source: 'Day 2 Streak', code: 'NEUSTU50' }];
+      state.attachedFileName = '';
+      renderInteractive();
+      showToast('Wireframe demo state reset');
+    }
+
+    // --- Interactive Actions ---
+    function claimDailyReward() {
+      if (state.todayClaimed) return;
+      state.todayClaimed = true;
+      state.streakDay = Math.min(7, state.streakDay + 1);
+      state.coins += 15;
+      state.claimedCoupons.unshift({
+        brandId: 'starbucks',
+        title: '20% Off Starbucks + 15 NeuCoins',
+        source: `Day ${state.streakDay} Check-in`,
+        code: 'NEUDAY20'
+      });
+      renderInteractive();
+      openInfoDialog(
+        `<span class="inline-flex items-center gap-2"><span class="h-8 w-14 rounded-lg border border-[#E5DFEE] bg-white inline-flex items-center justify-center overflow-hidden shrink-0">${brandLogo('starbucks', 'w-full h-full')}</span><span>Daily Login Claimed!</span></span>`,
+        `You unlocked <strong>+15 Tata NeuCoins</strong> and a <strong>Starbucks 20% Off</strong> student coupon for logging in today.`,
+        'NEUDAY20'
+      );
+    }
+
+    function openBrandSheet(brandId) {
+      const b = BRANDS.find(x => x.id === brandId);
+      if (!b) return;
+      openInfoDialog(
+        `<span class="inline-flex items-center gap-2"><span class="h-9 w-16 rounded-lg border border-[#E5DFEE] ${brandBoxBg(b.id)} inline-flex items-center justify-center overflow-hidden shrink-0">${brandLogo(b.id, 'w-full h-full')}</span><span>${b.name} — Student Perk</span></span>`,
+        `<div class="space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EDE7F6] text-[#641E9B]">${b.tag}</div>
+          <p class="text-xs text-[#5F586B]">${b.desc}</p>
+          <div class="p-3 rounded-xl wf-dashed bg-[#F5F2F8] text-center">
+            <div class="text-[11px] uppercase tracking-wider text-[#5F586B]">Wireframe Coupon Code</div>
+            <div class="text-base font-mono font-bold text-[#3B0D70] mt-0.5">${b.code}</div>
+          </div>
+        </div>`,
+        b.code
+      );
+    }
+
+    function openInfoDialog(title, htmlBody, copyCode) {
+      const dlg = document.getElementById('wf-dialog');
+      const body = document.getElementById('wf-dialog-body');
+      body.innerHTML = `
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold text-[#1F1B24]">${title}</h3>
+          <button onclick="document.getElementById('wf-dialog').close()" class="text-xs px-2 py-1 rounded-md bg-[#F5F2F8] text-[#5F586B] hover:text-[#1F1B24]" aria-label="Close">✕</button>
+        </div>
+        <div class="text-xs leading-relaxed text-[#1F1B24] mb-4">${htmlBody}</div>
+        <div class="flex gap-2">
+          ${copyCode ? `<button onclick="copyCoupon('${copyCode}')" class="flex-1 py-2.5 rounded-xl text-xs font-semibold text-white" style="background:#641E9B;">Copy Code &amp; Apply</button>` : ''}
+          <button onclick="document.getElementById('wf-dialog').close()" class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#D9CEE8] text-[#5F586B]">Close</button>
+        </div>
+      `;
+      dlg.showModal();
+    }
+
+    function copyCoupon(code) {
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+      document.getElementById('wf-dialog').close();
+      showToast(`Copied ${code} (Wireframe)`);
+    }
+
+    function simulateIdUpload() {
+      state.attachedFileName = 'college_id_card_front.jpg';
+      renderInteractive();
+      showToast('College ID image attached (Wireframe)');
+    }
+
+    function submitCollegeAuth(event) {
+      event.preventDefault();
+      const form = event.target;
+      const email = (form.email?.value || '').trim() || 'student@college.edu.in';
+      if (state.authMode === 'register') {
+        const name = (form.fullname?.value || '').trim() || 'Student User';
+        const college = (form.college?.value || '').trim() || 'National Institute of Tech';
+        const sid = (form.studentId?.value || '').trim() || 'STU-2026-09';
+        state.collegeUser = { name, college, email, studentId: sid };
+      } else {
+        state.collegeUser = {
+          name: 'Verified Student',
+          college: email.split('@')[1] || 'Partner University',
+          email,
+          studentId: 'ID-VERIFIED'
+        };
+      }
+      state.collegeVerified = true;
+      renderInteractive();
+      showToast('College ID Verified! Tata Careers unlocked.');
+    }
+
+    function applyOpportunity(id) {
+      if (!state.appliedIds.includes(id)) {
+        state.appliedIds.push(id);
+        const opp = OPPORTUNITIES.find(o => o.id === id);
+        renderInteractive();
+        const oppLogoId = (opp.brandIds && opp.brandIds[0]) || 'tata';
+        openInfoDialog(
+          `<span class="inline-flex items-center gap-2"><span class="h-7 w-12 rounded-md border border-[#E5DFEE] ${brandBoxBg(oppLogoId)} inline-flex items-center justify-center overflow-hidden shrink-0">${brandLogo(oppLogoId, 'w-full h-full')}</span><span>Application Submitted (Wireframe)</span></span>`,
+          `<p>Your verified College ID profile (<strong>${state.collegeUser?.email || 'student@college.edu.in'}</strong>) has been sent for:</p>
+           <div class="mt-2 p-3 rounded-xl bg-[#F5F2F8] border border-[#D9CEE8]">
+             <div class="font-semibold text-[#3B0D70]">${opp.title}</div>
+             <div class="text-[#5F586B] mt-0.5">${opp.company} · ${opp.type}</div>
+           </div>`
+        );
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('wf-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // --- HTML Builders ---
+    function renderHomeHTML(isMini = false) {
+      const pad = isMini ? 'p-3' : 'p-4';
+      return `
+        <!-- Top Purple Hero Banner (Matches Reference) -->
+        <div class="relative px-4 pt-3 pb-5 text-white overflow-hidden" style="background: var(--neu-hero-grad);">
+          <div class="flex items-center justify-between mb-1">
+            <div class="inline-flex items-center justify-center h-7 w-16 rounded-full bg-white shadow-sm overflow-hidden">
+              ${brandLogo('tataneu', 'w-full h-full')}
+            </div>
+            <button onclick="navigate('student','careers')" title="Profile / Student ID"
+              class="w-9 h-9 rounded-full bg-white text-[#3B0D70] flex items-center justify-center shadow border border-white/60">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="${isMini ? 'text-sm' : 'text-[16px]'} font-bold leading-snug">Get 50 Tata NeuCoins on UPI Payments</div>
+              <div class="text-[11px] text-white/80 mt-1">Do your first UPI Payment</div>
+              <button onclick="showToast('Wireframe: Activate UPI flow')" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white">
+                <span>Activate UPI</span>
+                <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[11px]">→</span>
+              </button>
+            </div>
+            <!-- Mid-Fi Wireframe Phone Illustration -->
+            <div class="w-20 h-24 rounded-xl bg-white text-[#3B0D70] p-1.5 flex flex-col items-center justify-between border border-white shrink-0 shadow-md relative">
+              <div class="w-7 h-1 rounded-full bg-[#343338]"></div>
+              <div class="w-full h-11 overflow-hidden flex items-center justify-center">
+                ${brandLogo('tataneu', 'w-full h-full')}
+              </div>
+              <div class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-white" style="background: linear-gradient(135deg,#9B2696,#E91E63);">N</div>
+              <div class="absolute -left-2.5 top-3 w-6 h-6 rounded-full bg-[#641E9B] border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">QR</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="${pad} space-y-4 bg-white">
+          <!-- 4 Quick Action Circles (Exact Match to Screenshot) -->
+          <div class="grid grid-cols-4 gap-2 text-center pt-1">
+            ${[
+              ['Scan any<br/>QR Code', '<rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h3v3h-3zM18 18h3v3h-3z"/>'],
+              ['Send<br/>Money', '<rect x="4" y="5" width="14" height="14" rx="2"/><path d="M13 13l5-5m0 0h-4m4 0v4"/>'],
+              ['Pay<br/>Bills', '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/>'],
+              ['Recharge<br/>Mobile', '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 8h4M10 12h3"/>']
+            ].map(([lbl, svg]) => `
+              <button onclick="showToast('Wireframe: Quick UPI Action')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-12 h-12 rounded-full bg-[#F3F1F6] border border-[#E5DFEE] flex items-center justify-center text-[#1F1B24] shadow-inner group-hover:border-[#641E9B]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${svg}</svg>
+                </div>
+                <span class="text-[11px] leading-tight font-medium text-[#1F1B24]">${lbl}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- 3 Pill Buttons: Setup UPI | Transactions | Balance -->
+          <div class="grid grid-cols-3 gap-2">
+            ${[
+              ['Setup UPI', '<path d="M5 12h14m-4-4l4 4-4 4"/>'],
+              ['Transactions', '<path d="M7 4h10v16l-2-1.5-3 1.5-3-1.5L7 20V4z"/>'],
+              ['Balance', '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="16" cy="12" r="1.5"/>']
+            ].map(([lbl, svg]) => `
+              <button onclick="showToast('Wireframe: ' + '${lbl}')" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-full bg-white border border-[#E3DCEB] shadow-sm text-[11px] font-semibold text-[#1F1B24] hover:border-[#641E9B]">
+                <svg class="w-3.5 h-3.5 text-[#5F586B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${svg}</svg>
+                <span class="truncate">${lbl}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- NEW HORIZONTAL STUDENT MODE ENTRY BAR (RIGHT ABOVE REWARDS) -->
+          <button onclick="navigate('student', 'hub')"
+            class="w-full text-left rounded-2xl px-3.5 py-3 border border-[#D9CEE8] hover:border-[#641E9B] transition-all shadow-sm flex items-center justify-between gap-3"
+            style="background: linear-gradient(135deg, #F5EEFC 0%, #FFFFFF 60%, #F9EBF7 100%);">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm" style="background: linear-gradient(135deg, #3B0D70, #9B2696);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider text-white" style="background: #641E9B;">Student Mode</span>
+                </div>
+                <div class="text-xs font-bold text-[#1F1B24] mt-1 truncate">Explore Student Exclusives &amp; Perks</div>
+              </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-full text-[11px] font-bold text-[#641E9B] bg-white border border-[#D9CEE8] shrink-0 shadow-sm">
+              Enter →
+            </span>
+          </button>
+
+          <!-- Rewards & Cards 2-Column Section (Matches Reference Screenshot) -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- Left: TATA NEU Rewards -->
+            <div onclick="showToast('Wireframe: Rewards Section')" class="cursor-pointer rounded-2xl p-3 border border-[#EAD5EB] flex flex-col justify-between min-h-[138px] relative overflow-hidden" style="background: var(--neu-card-rewards);">
+              <div>
+                <span class="inline-flex items-center justify-center h-6 w-14 rounded-full bg-white shadow-sm overflow-hidden">
+                  ${brandLogo('tataneu', 'w-full h-full')}
+                </span>
+                <div class="text-sm font-bold text-[#1F1B24] mt-1.5">Rewards</div>
+                <div class="text-[11px] text-[#5F586B] leading-snug mt-1">More benefits &amp; partner tier upgrades</div>
+              </div>
+              <div class="flex items-center justify-between mt-3">
+                <span class="text-[11px] font-bold text-[#641E9B]">Details →</span>
+                <div class="w-12 h-9 rounded-xl bg-white shadow border border-[#EAD5EB] flex items-center justify-center overflow-hidden">
+                  ${brandLogo('tataneu', 'w-full h-full')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: CARDS Neucard -->
+            <div onclick="showToast('Wireframe: NeuCard Section')" class="cursor-pointer rounded-2xl p-3 border border-[#DEDAE8] flex flex-col justify-between min-h-[138px] relative overflow-hidden" style="background: var(--neu-card-neucard);">
+              <div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 text-[9px] font-bold tracking-wider text-[#5F586B] shadow-sm">
+                  <span>CARDS</span>
+                </span>
+                <div class="text-sm font-bold text-[#1F1B24] mt-1.5 leading-snug">Earn upto 10% with Neucard</div>
+              </div>
+              <div class="flex items-end justify-between mt-3">
+                <span class="text-[11px] font-bold text-[#641E9B]">Details →</span>
+                <!-- Mini wireframe card stack -->
+                <div class="w-12 h-9 rounded-lg border border-white shadow flex items-center justify-center bg-white overflow-hidden">
+                  ${brandLogo('tataneu', 'w-full h-full')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom 4 Financial Services Icons (Matches Reference Screenshot) -->
+          <div class="grid grid-cols-4 gap-2 text-center pb-2">
+            ${[
+              ['Investment<br/>Plans', '📈'],
+              ['Term<br/>Insurance', '🛡️'],
+              ['Personal<br/>Loan', '💰'],
+              ['All Financial<br/>Services', '⊞']
+            ].map(([lbl, icon]) => `
+              <button onclick="showToast('Wireframe: Financial Services')" class="flex flex-col items-center gap-1.5">
+                <div class="w-14 h-14 rounded-2xl bg-[#F3F1F6] border border-[#E5DFEE] wf-hatch flex items-center justify-center text-base text-[#3B0D70] font-bold">
+                  ${icon}
+                </div>
+                <span class="text-[11px] leading-tight font-medium text-[#1F1B24]">${lbl}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudentHeader(activeTab) {
+      const backTarget = activeTab === 'hub' ? "navigate('home')" : "navigate('student', 'hub')";
+      const backLabel = activeTab === 'hub' ? '← Home' : '← Student Mode';
+      return `
+        <div class="px-4 pt-3 pb-3 text-white sticky top-0 z-20" style="background: var(--neu-hero-grad);">
+          <div class="flex items-center justify-between gap-2 ${activeTab === 'hub' ? '' : 'mb-2.5'}">
+            <button onclick="${backTarget}" class="flex items-center gap-1 text-xs font-semibold bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-full">
+              ${backLabel}
+            </button>
+            <div class="flex items-center gap-1.5 text-xs font-bold tracking-wide uppercase">
+              <span class="h-6 w-14 rounded-lg bg-white inline-flex items-center justify-center overflow-hidden shadow-sm">${brandLogo('tataneu', 'w-full h-full')}</span>
+              <span>Student</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${state.collegeVerified ? 'bg-emerald-400/25 text-emerald-100 border border-emerald-200/40' : 'bg-white/15 text-white/90'}">
+              ${state.collegeVerified ? 'ID Verified' : 'Guest'}
+            </span>
+          </div>
+
+          ${activeTab === 'hub' ? '' : `
+          <!-- 3-Feature Sub-Navigation Tabs -->
+          <div class="grid grid-cols-3 gap-1.5 bg-black/20 p-1 rounded-xl" role="tablist">
+            ${[
+              ['brands', 'Brand Discounts'],
+              ['daily', 'Daily Login'],
+              ['careers', 'Tata Careers']
+            ].map(([id, label]) => `
+              <button onclick="navigate('student', '${id}')" role="tab" aria-selected="${activeTab === id}"
+                class="py-1.5 px-1.5 rounded-lg text-[11px] font-semibold transition-all ${activeTab === id ? 'bg-white text-[#3B0D70] shadow' : 'text-white/85 hover:bg-white/10'}">
+                ${label}
+              </button>
+            `).join('')}
+          </div>`}
+        </div>
+      `;
+    }
+
+    function renderStudentHub() {
+      return `
+        <div class="p-4 space-y-3.5 bg-white">
+          <div class="rounded-2xl p-3.5 bg-[#F5F2F8] border border-[#D9CEE8] flex items-center gap-3">
+            <div class="h-11 w-16 rounded-xl bg-white border border-[#D9CEE8] flex items-center justify-center shrink-0 overflow-hidden">
+              ${brandLogo('tataneu', 'w-full h-full')}
+            </div>
+            <div>
+              <div class="text-xs font-bold text-[#3B0D70]">Welcome to Tata Neu Student Mode</div>
+              <div class="text-[11px] text-[#5F586B] mt-0.5">Choose one of the 3 student sections below</div>
+            </div>
+          </div>
+
+          <!-- Block 1: Brand Discounts -->
+          <button onclick="navigate('student', 'brands')" class="w-full text-left rounded-2xl p-4 border border-[#D9CEE8] bg-white hover:border-[#641E9B] shadow-sm transition-all space-y-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#EDE7F6] text-[#641E9B] flex items-center justify-center font-extrabold text-base shrink-0">%</div>
+                <div>
+                  <div class="text-sm font-bold text-[#1F1B24]">1. Brand Discounts</div>
+                  <div class="text-[11px] text-[#5F586B] mt-0.5">Student-exclusive deals &amp; coupon codes</div>
+                </div>
+              </div>
+              <span class="text-sm font-bold text-[#641E9B]">→</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${BRANDS.map(b => `
+                <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#F5F2F8] border border-[#E5DFEE] text-[10px] font-semibold text-[#3B0D70]">
+                  <span class="w-9 h-6 rounded ${brandBoxBg(b.id)} border border-[#E5DFEE] inline-flex items-center justify-center overflow-hidden shrink-0">${brandLogo(b.id, 'w-full h-full')}</span>
+                  <span>${b.name}</span>
+                </span>
+              `).join('')}
+            </div>
+          </button>
+
+          <!-- Block 2: Daily Login Rewards -->
+          <button onclick="navigate('student', 'daily')" class="w-full text-left rounded-2xl p-4 border border-[#D9CEE8] bg-white hover:border-[#641E9B] shadow-sm transition-all space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#F9E6F7] text-[#9B2696] flex items-center justify-center font-extrabold text-base shrink-0">★</div>
+                <div>
+                  <div class="text-sm font-bold text-[#1F1B24]">2. Daily Login Rewards</div>
+                  <div class="text-[11px] text-[#5F586B] mt-0.5">Check in daily to unlock NeuCoins &amp; coupons</div>
+                </div>
+              </div>
+              <span class="text-sm font-bold text-[#641E9B]">→</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-[#F0EAF7] text-[11px]">
+              <span class="font-semibold text-[#5F586B]">Current Streak: <strong class="text-[#1F1B24]">Day ${state.streakDay} / 7</strong></span>
+              <span class="px-2 py-0.5 rounded-full bg-[#EDE7F6] text-[#641E9B] font-bold">${state.todayClaimed ? 'Claimed Today ✓' : 'Reward Ready'}</span>
+            </div>
+          </button>
+
+          <!-- Block 3: Tata Internships, Openings, Live Projects & Case Competitions -->
+          <button onclick="navigate('student', 'careers')" class="w-full text-left rounded-2xl p-4 border border-[#D9CEE8] bg-white hover:border-[#641E9B] shadow-sm transition-all space-y-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="h-11 w-14 rounded-xl bg-white border border-[#D9CEE8] flex items-center justify-center shrink-0 overflow-hidden">
+                  ${brandLogo('tata', 'w-full h-full')}
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-[#1F1B24]">3. Tata Campus &amp; Careers</div>
+                  <div class="text-[11px] text-[#5F586B] mt-0.5">Internships, Openings, Live Projects &amp; Case Competitions</div>
+                </div>
+              </div>
+              <span class="text-sm font-bold text-[#641E9B]">→</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-[#F0EAF7] text-[11px]">
+              <span class="text-[#5F586B]">College ID Login / Registration</span>
+              <span class="px-2 py-0.5 rounded-full font-bold ${state.collegeVerified ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">
+                ${state.collegeVerified ? 'Verified ✓' : 'Login Required 🔒'}
+              </span>
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderBrandsTab() {
+      const cats = ['All', 'Travel', 'Tech', 'Grocery', 'Food', 'Lifestyle'];
+      const filtered = state.selectedBrandFilter === 'All'
+        ? BRANDS
+        : BRANDS.filter(b => b.category === state.selectedBrandFilter);
+
+      return `
+        <div class="p-4 space-y-3.5 bg-white">
+          <div class="rounded-xl p-3 bg-[#F5F2F8] border border-[#D9CEE8] flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-[#3B0D70]">Student Brand Discounts</div>
+              <div class="text-[11px] text-[#5F586B]">Tap any brand card to reveal wireframe coupon</div>
+            </div>
+            <span class="px-2 py-1 rounded-lg bg-white border border-[#D9CEE8] text-[11px] font-bold text-[#641E9B]">6 Partners</span>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="flex gap-1.5 overflow-x-auto h-scroll-strip">
+            ${cats.map(c => `
+              <button onclick="state.selectedBrandFilter='${c}'; renderInteractive();"
+                class="px-3 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap ${state.selectedBrandFilter === c ? 'bg-[#641E9B] text-white border-[#641E9B]' : 'bg-white text-[#5F586B] border-[#D9CEE8]'}">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- 2-Column Brand Grid -->
+          <div class="grid grid-cols-2 gap-2.5">
+            ${filtered.map(b => `
+              <button onclick="openBrandSheet('${b.id}')" class="text-left rounded-2xl p-3 border border-[#D9CEE8] bg-white hover:border-[#641E9B] shadow-sm flex flex-col justify-between min-h-[132px]">
+                <div>
+                  <div class="flex items-center justify-between gap-1.5 mb-2">
+                    <div class="h-12 w-24 rounded-xl border border-[#E5DFEE] ${brandBoxBg(b.id)} shadow-sm flex items-center justify-center overflow-hidden">
+                      ${brandLogo(b.id, 'w-full h-full')}
+                    </div>
+                    <span class="px-1.5 py-0.5 rounded bg-[#EDE7F6] text-[9px] font-semibold text-[#641E9B]">${b.category}</span>
+                  </div>
+                  <div class="text-xs font-bold text-[#1F1B24]">${b.name}</div>
+                  <div class="text-[11px] font-semibold text-[#9B2696] leading-snug mt-0.5">${b.tag}</div>
+                </div>
+                <div class="mt-2 pt-2 border-t border-[#F0EAF7] flex items-center justify-between text-[10px] font-semibold text-[#5F586B]">
+                  <span>Get Coupon</span>
+                  <span class="text-[#641E9B]">→</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDailyTab() {
+      const days = [
+        { d: 1, reward: '+5 Coins' },
+        { d: 2, reward: '₹50 BB' },
+        { d: 3, reward: '+10 Coins' },
+        { d: 4, reward: '15 Coins + SBX' },
+        { d: 5, reward: '+15 Coins' },
+        { d: 6, reward: 'Croma 5%' },
+        { d: 7, reward: '25 Coins + Pass' }
+      ];
+
+      return `
+        <div class="p-4 space-y-4 bg-white">
+          <!-- Streak Hero Card -->
+          <div class="rounded-2xl p-4 text-white space-y-3" style="background: var(--neu-hero-grad);">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-white/80">Daily Login Rewards</div>
+                <div class="text-base font-bold mt-0.5">Day ${state.streakDay} Streak Active</div>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-center">
+                <div class="text-[10px] text-white/80">NeuCoins</div>
+                <div class="text-sm font-extrabold font-mono">${state.coins}</div>
+              </div>
+            </div>
+
+            <!-- 7-Day Grid -->
+            <div class="grid grid-cols-7 gap-1 pt-1">
+              ${days.map(item => {
+                const claimed = item.d <= state.streakDay;
+                const isToday = !state.todayClaimed && item.d === state.streakDay + 1;
+                return `
+                  <div class="rounded-lg p-1.5 text-center border ${claimed ? 'bg-white text-[#3B0D70] border-white' : isToday ? 'bg-[#C7389A] text-white border-white pulse-ring' : 'bg-white/10 text-white/75 border-white/20'}">
+                    <div class="text-[9px] font-bold">D${item.d}</div>
+                    <div class="text-[10px] font-extrabold my-0.5">${claimed ? '✓' : isToday ? '★' : '•'}</div>
+                    <div class="text-[8px] leading-tight truncate">${item.reward}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <button onclick="claimDailyReward()" ${state.todayClaimed ? 'disabled' : ''}
+              class="w-full py-2.5 rounded-xl text-xs font-bold transition-all ${state.todayClaimed ? 'bg-white/20 text-white/80 cursor-not-allowed' : 'bg-white text-[#3B0D70] hover:bg-[#F5F2F8] shadow'}">
+              ${state.todayClaimed ? 'Today’s Reward Claimed ✓ (Come back tomorrow)' : 'Claim Day ' + (state.streakDay + 1) + ' Reward (+15 Coins & Coupon)'}
+            </button>
+          </div>
+
+          <!-- Claimed Coupons Vault -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-[#1F1B24]">Your Student Reward Coupons</h3>
+              <span class="text-[11px] text-[#5F586B]">${state.claimedCoupons.length} available</span>
+            </div>
+            ${state.claimedCoupons.map(c => `
+              <div class="rounded-xl p-3 border border-[#D9CEE8] bg-[#F5F2F8] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="h-9 w-14 rounded-lg border border-[#E5DFEE] ${brandBoxBg(c.brandId || 'tataneu')} shrink-0 flex items-center justify-center overflow-hidden">
+                    ${brandLogo(c.brandId || 'tataneu', 'w-full h-full')}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[#1F1B24] truncate">${c.title}</div>
+                    <div class="text-[10px] text-[#5F586B]">Unlocked via ${c.source}</div>
+                  </div>
+                </div>
+                <button onclick="copyCoupon('${c.code}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-dashed border-[#641E9B] font-mono text-[11px] font-bold text-[#641E9B] shrink-0">
+                  ${c.code}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCareersAuthGate() {
+      const isReg = state.authMode === 'register';
+      return `
+        <div class="p-4 space-y-4 bg-white">
+          <!-- Gate Banner -->
+          <div class="rounded-2xl p-3.5 border border-[#D9CEE8] bg-[#F5F2F8] flex items-start gap-3">
+            <div class="h-11 w-14 rounded-xl shrink-0 overflow-hidden border border-[#D9CEE8] bg-white shadow-sm flex items-center justify-center">
+              ${brandLogo('tata', 'w-full h-full')}
+            </div>
+            <div>
+              <div class="text-xs font-bold text-[#3B0D70]">College ID Verification Required</div>
+              <p class="text-[11px] text-[#5F586B] mt-0.5 leading-snug">
+                Register or sign in with your official College Email &amp; Student ID to unlock Tata Group opportunities.
+              </p>
+            </div>
+          </div>
+
+          <!-- Auth Tabs: Register | Login -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#F3F1F6] border border-[#E5DFEE]">
+            <button onclick="state.authMode='register'; renderInteractive();"
+              class="py-2 rounded-lg text-xs font-bold ${isReg ? 'bg-white text-[#641E9B] shadow-sm' : 'text-[#5F586B]'}">
+              New Student Register
+            </button>
+            <button onclick="state.authMode='login'; renderInteractive();"
+              class="py-2 rounded-lg text-xs font-bold ${!isReg ? 'bg-white text-[#641E9B] shadow-sm' : 'text-[#5F586B]'}">
+              College ID Login
+            </button>
+          </div>
+
+          <!-- Registration / Login Form -->
+          <form onsubmit="submitCollegeAuth(event)" class="space-y-2.5">
+            ${isReg ? `
+              <div>
+                <label class="block text-[11px] font-semibold text-[#1F1B24] mb-1">Full Name</label>
+                <input name="fullname" type="text" required placeholder="e.g. Aarav Sharma"
+                  class="w-full px-3 py-2 rounded-xl border border-[#D9CEE8] text-xs bg-white focus:outline-none focus:border-[#641E9B]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#1F1B24] mb-1">College / University Name</label>
+                <input name="college" type="text" required placeholder="e.g. IIT Bombay / DU / NMIMS"
+                  class="w-full px-3 py-2 rounded-xl border border-[#D9CEE8] text-xs bg-white focus:outline-none focus:border-[#641E9B]" />
+              </div>
+            ` : ''}
+
+            <div>
+              <label class="block text-[11px] font-semibold text-[#1F1B24] mb-1">Official College Email ID</label>
+              <input name="email" type="email" required placeholder="name@college.edu.in"
+                class="w-full px-3 py-2 rounded-xl border border-[#D9CEE8] text-xs bg-white focus:outline-none focus:border-[#641E9B]" />
+            </div>
+
+            ${isReg ? `
+              <div>
+                <label class="block text-[11px] font-semibold text-[#1F1B24] mb-1">College Roll / Student ID Number</label>
+                <input name="studentId" type="text" required placeholder="e.g. 23B0419"
+                  class="w-full px-3 py-2 rounded-xl border border-[#D9CEE8] text-xs bg-white focus:outline-none focus:border-[#641E9B]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#1F1B24] mb-1">Upload College ID Card</label>
+                <button type="button" onclick="simulateIdUpload()"
+                  class="w-full py-3 px-3 rounded-xl wf-dashed bg-[#F5F2F8] text-xs font-medium text-[#641E9B] flex items-center justify-center gap-2 hover:bg-[#EDE7F6]">
+                  <span>${state.attachedFileName ? '✓ Attached: ' + state.attachedFileName : '+ Tap to Upload Student ID (Front/Back)'}</span>
+                </button>
+              </div>
+            ` : `
+              <div>
+                <label class="block text-[11px] font-semibold text-[#1F1B24] mb-1">Password or College OTP</label>
+                <input name="password" type="password" required placeholder="••••••••"
+                  class="w-full px-3 py-2 rounded-xl border border-[#D9CEE8] text-xs bg-white focus:outline-none focus:border-[#641E9B]" />
+              </div>
+            `}
+
+            <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-bold text-white shadow mt-1" style="background: #641E9B;">
+              ${isReg ? 'Verify College ID & Register' : 'Login with College ID'}
+            </button>
+          </form>
+
+          <!-- Locked Preview Strip -->
+          <div class="pt-2 border-t border-[#EAE4F2]">
+            <div class="text-[11px] font-semibold text-[#5F586B] mb-2">Locked Preview (Unlocks after College ID Auth):</div>
+            <div class="grid grid-cols-2 gap-2 opacity-60">
+              ${['Tata Internships', 'Campus Openings', 'Live Projects', 'Case Competitions'].map(t => `
+                <div class="p-2.5 rounded-xl border border-[#D9CEE8] bg-[#F5F2F8] text-[11px] font-semibold text-[#1F1B24] flex items-center justify-between">
+                  <span>${t}</span>
+                  <span>🔒</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCareersHub() {
+      const cats = ['All', 'Internship', 'Opening', 'Live Project', 'Case Competition'];
+      const list = state.careerCategory === 'All'
+        ? OPPORTUNITIES
+        : OPPORTUNITIES.filter(o => o.type === state.careerCategory);
+
+      return `
+        <div class="p-4 space-y-3.5 bg-white">
+          <!-- Verified Student Banner -->
+          <div class="rounded-2xl p-3 bg-[#EDE7F6] border border-[#C7B7DF] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#3B0D70] truncate">${state.collegeUser?.name || 'Verified Student'} · ${state.collegeUser?.college || 'College ID'}</div>
+              <div class="text-[10px] text-[#5F586B] truncate">${state.collegeUser?.email || 'student@college.edu.in'} · ID: ${state.collegeUser?.studentId || 'VERIFIED'}</div>
+            </div>
+            <button onclick="state.collegeVerified=false; renderInteractive();" class="px-2.5 py-1 rounded-lg bg-white text-[10px] font-semibold text-[#641E9B] border border-[#D9CEE8] shrink-0">
+              Sign Out
+            </button>
+          </div>
+
+          <!-- 4 Opportunity Category Chips -->
+          <div class="flex gap-1.5 overflow-x-auto h-scroll-strip">
+            ${cats.map(c => `
+              <button onclick="state.careerCategory='${c}'; renderInteractive();"
+                class="px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap ${state.careerCategory === c ? 'bg-[#641E9B] text-white border-[#641E9B]' : 'bg-white text-[#5F586B] border-[#D9CEE8]'}">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Opportunity Cards -->
+          <div class="space-y-2.5">
+            ${list.map(opp => {
+              const applied = state.appliedIds.includes(opp.id);
+              return `
+                <div class="rounded-2xl p-3.5 border border-[#D9CEE8] bg-white shadow-sm space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDE7F6] text-[#641E9B]">${opp.type}</span>
+                    <span class="text-[10px] font-medium text-[#9B2696]">${opp.deadline}</span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-[#1F1B24]">${opp.title}</div>
+                    <div class="flex items-center gap-1.5 mt-1">
+                      <span class="inline-flex items-center gap-1">
+                        ${(opp.brandIds || ['tata']).map(bid => `<span class="h-7 w-11 rounded-md border border-[#E5DFEE] ${brandBoxBg(bid)} inline-flex items-center justify-center overflow-hidden">${brandLogo(bid, 'w-full h-full')}</span>`).join('')}
+                      </span>
+                      <span class="text-[11px] font-semibold text-[#5F586B]">${opp.company}</span>
+                    </div>
+                    <div class="text-[11px] text-[#5F586B] mt-1">${opp.meta}</div>
+                  </div>
+                  <button onclick="applyOpportunity('${opp.id}')"
+                    class="w-full py-2 rounded-xl text-xs font-bold transition-colors ${applied ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'text-white'}"
+                    style="${applied ? '' : 'background: #641E9B;'}">
+                    ${applied ? 'Applied with College ID ✓' : 'Apply / Register Now →'}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInteractive() {
+      const vp = document.getElementById('phone-viewport');
+      if (state.screen === 'home') {
+        vp.innerHTML = renderHomeHTML(false);
+      } else {
+        let body = '';
+        if (state.studentTab === 'hub') body = renderStudentHub();
+        else if (state.studentTab === 'brands') body = renderBrandsTab();
+        else if (state.studentTab === 'daily') body = renderDailyTab();
+        else body = state.collegeVerified ? renderCareersHub() : renderCareersAuthGate();
+        vp.innerHTML = renderStudentHeader(state.studentTab) + body;
+      }
+
+      // Sync bottom nav active color
+      const tabs = {
+        home: state.screen === 'home',
+        explore: state.screen === 'student' && (state.studentTab === 'hub' || state.studentTab === 'brands'),
+        offers: state.screen === 'student' && state.studentTab === 'daily',
+        careers: state.screen === 'student' && state.studentTab === 'careers'
+      };
+      Object.entries(tabs).forEach(([key, active]) => {
+        const el = document.getElementById('tab-' + key);
+        if (!el) return;
+        el.className = `flex flex-col items-center gap-0.5 w-14 text-[11px] ${active ? 'text-[#641E9B] font-bold' : 'text-[#5F586B]'}`;
+      });
+
+      // Sync left sidebar pills
+      document.querySelectorAll('#screen-nav-list .nav-pill').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        const active = (state.screen === 'home' && target === 'home') || (state.screen === 'student' && state.studentTab === target);
+        btn.className = `nav-pill text-left px-3 py-2 rounded-lg text-xs font-medium border transition-all ${
+          active
+            ? 'bg-[#641E9B] text-white border-[#641E9B]'
+            : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[#641E9B]'
+        }`;
+      });
+
+      // Sync state indicators
+      document.getElementById('state-coins').textContent = state.coins;
+      document.getElementById('state-streak').textContent = `Day ${state.streakDay} / 7`;
+      const authText = state.collegeVerified ? 'Verified' : 'Not Verified';
+      document.getElementById('state-auth').textContent = authText;
+      document.getElementById('state-auth').className = `font-semibold ${state.collegeVerified ? 'text-emerald-600' : 'text-amber-600'}`;
+      document.getElementById('top-auth-label').textContent = state.collegeVerified ? 'Verified' : 'Unverified';
+      document.getElementById('top-auth-label').className = `font-semibold ${state.collegeVerified ? 'text-emerald-600' : 'text-amber-600'}`;
+      document.getElementById('state-applied').textContent = state.appliedIds.length;
+    }
+
+    function renderOverview() {
+      const grid = document.getElementById('overview-grid');
+      const screens = [
+        {
+          title: '1. Tata Neu Home (Updated)',
+          subtitle: 'Horizontal Student Mode entry above Rewards & Cards',
+          html: renderHomeHTML(true),
+          action: () => navigate('home')
+        },
+        {
+          title: '2. Student Mode Hub (3 Blocks)',
+          subtitle: 'Brand Discounts, Daily Login & Tata Careers blocks',
+          html: renderStudentHeader('hub') + renderStudentHub(),
+          action: () => navigate('student', 'hub')
+        },
+        {
+          title: '3. Student: Brand Discounts',
+          subtitle: 'Air India, Croma, BigBasket, Starbucks, Titan, Mia',
+          html: renderStudentHeader('brands') + renderBrandsTab(),
+          action: () => navigate('student', 'brands')
+        },
+        {
+          title: '4. Student: Daily Login',
+          subtitle: '7-day login streak & claimable student coupons',
+          html: renderStudentHeader('daily') + renderDailyTab(),
+          action: () => navigate('student', 'daily')
+        },
+        {
+          title: '5. Careers: College ID Gate',
+          subtitle: 'Separate student registration & login with College ID',
+          html: renderStudentHeader('careers') + renderCareersAuthGate(),
+          action: () => { state.collegeVerified = false; navigate('student', 'careers'); }
+        },
+        {
+          title: '6. Careers: Verified Hub',
+          subtitle: 'Internships, Openings, Live Projects & Case Comps',
+          html: (() => {
+            const prev = state.collegeVerified;
+            const prevUser = state.collegeUser;
+            state.collegeVerified = true;
+            state.collegeUser = prevUser || { name: 'Aarav Sharma', college: 'IIT Bombay', email: 'aarav@iitb.ac.in', studentId: '23B0419' };
+            const out = renderStudentHeader('careers') + renderCareersHub();
+            state.collegeVerified = prev;
+            state.collegeUser = prevUser;
+            return out;
+          })(),
+          action: () => { state.collegeVerified = true; navigate('student', 'careers'); }
+        }
+      ];
+
+      grid.innerHTML = screens.map((s, idx) => `
+        <div class="flex flex-col items-center gap-2.5">
+          <div class="text-center">
+            <div class="text-xs font-bold">${s.title}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] max-w-[290px]">${s.subtitle}</div>
+          </div>
+          <div class="mini-phone neu-theme flex flex-col">
+            <div class="px-3 py-1.5 flex items-center justify-between text-[10px] font-semibold text-white" style="background:#3B0D70;">
+              <span>13:19</span>
+              <span>75%</span>
+            </div>
+            <div class="h-[520px] overflow-y-auto bg-white pointer-events-none select-none">
+              ${s.html}
+            </div>
+          </div>
+          <button data-overview-idx="${idx}" class="overview-open-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[#641E9B]">
+            Open in Interactive Phone →
+          </button>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.overview-open-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-overview-idx'));
+          screens[i].action();
+        });
+      });
+    }
+
+    // Initial render
+    const topLogoEl = document.getElementById('top-tataneu-logo');
+    if (topLogoEl) topLogoEl.src = LOGO_URIS.tataneu;
+    renderInteractive();
+  </script>
+</body>
+</html>
